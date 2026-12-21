@@ -1,0 +1,13 @@
+{
+  "name": "@nokori/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --persist-to .wrangler/state",
+    "migrate:local": "wrangler d1 migrations apply nokori --local --persist-to .wrangler/state",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": { "@nokori/shared": "0.1.0" },
+  "devDependencies": { "wrangler": "^3.90.0", "@cloudflare/workers-types": "^4.20241205.0" }
+}

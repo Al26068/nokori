@@ -1,0 +1,21 @@
+{
+  "name": "nokori",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "worker",
+    "web"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p shared && tsc -p worker && tsc -p web --noEmit",
+    "dev:api": "npm -w worker run migrate:local && npm -w worker run dev",
+    "dev:web": "npm -w web run dev",
+    "build": "npm -w web run build",
+    "token": "node scripts/token.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,3 @@
+# ローカル開発用（本番の値はここに書かない）。.dev.vars にコピーして使う
+APP_TOKEN=local-dev-app-token-0123456789abcdef0123
+SHORTCUT_TOKEN=local-dev-shortcut-token-0123456789abcdef
