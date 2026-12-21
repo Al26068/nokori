@@ -46,7 +46,7 @@ Windows でもブラウザだけでできます。
 
 ### 1. Cloudflare
 
-1. Cloudflare のダッシュボード →「ストレージとデータベース」→「D1」→「作成」。名前は `nokori`。表示される **データベース ID** を控える
+1. Cloudflare のダッシュボード →「Storage & Databases」→「D1」→「Create Database」。名前は `nokori`。表示される **Database ID** を `worker/wrangler.toml` の `database_id` に書く
 2. 右上のアカウント →「API トークン」→「トークンを作成」→ テンプレート「Cloudflare Workers を編集する」。権限に **D1：編集** を追加して作成。**API トークン** を控える
 3. ダッシュボードのURLやWorkersの画面にある **アカウント ID** を控える
 
@@ -73,7 +73,6 @@ Node がなければ PowerShell で次を2回実行（出てきた文字列を1�
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | 1-2 の API トークン |
 | `CLOUDFLARE_ACCOUNT_ID` | 1-3 のアカウント ID |
-| `D1_DATABASE_ID` | 1-1 のデータベース ID |
 | `APP_TOKEN` | 2 で作ったもの |
 | `SHORTCUT_TOKEN` | 2 で作ったもの |
 

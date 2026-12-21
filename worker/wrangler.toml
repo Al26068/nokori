@@ -5,8 +5,8 @@ compatibility_date = "2024-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "nokori"
-# `wrangler d1 create nokori` で表示される database_id に置き換える（README参照）
-database_id = "00000000-0000-0000-0000-000000000000"
+# Cloudflare の D1「nokori」の ID（IDだけではデータに触れない。操作には APIトークンが必要）
+database_id = "0d16ce67-7023-4a80-b352-89e8a95ae933"
 migrations_dir = "migrations"
 
 [vars]
