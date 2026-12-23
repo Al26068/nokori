@@ -35,6 +35,23 @@ jobs:
         env:
           APP_TOKEN: ${{ secrets.APP_TOKEN }}
           SHORTCUT_TOKEN: ${{ secrets.SHORTCUT_TOKEN }}
+      - name: Cloudflare のキーの形式と有効性を確認
+        # 値はログに出さない。貼り間違い（空白・改行・説明文ごとのコピーなど）をここで見つける。
+        run: |
+          fail=0
+          if ! [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID の形式が違います（32文字の英数字だけにする）"; fail=1
+          fi
+          if [[ "$CLOUDFLARE_API_TOKEN" =~ [[:space:]] ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN に空白か改行が入っています（トークンだけを貼り直す）"; fail=1
+          elif ! [[ "$CLOUDFLARE_API_TOKEN" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN に使えない文字が入っています（トークンだけを貼り直す）"; fail=1
+          fi
+          [ "$fail" = 0 ] || exit 1
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify)
+          if [ "$code" != 200 ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN が Cloudflare に認められませんでした（HTTP $code）"; exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
